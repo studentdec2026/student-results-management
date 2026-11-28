@@ -311,3 +311,34 @@ activateMercyButton.onclick = function () {
 
 // Load Students on Page Opening
 loadStudents();
+// Clear All Students
+clearStudentsButton.onclick = function () {
+    if (studentsList.length === 0) {
+        messageBox.innerHTML = `
+            <div class="alert alert-warning">
+                There are no students to delete.
+            </div>
+        `;
+        return;
+    }
+
+    const confirmation = confirm(
+        "Are you sure you want to delete all students?"
+    );
+
+    if (confirmation) {
+        studentsList = [];
+
+        localStorage.removeItem("studentsList");
+
+        displayStudents();
+
+        mercyReport.innerHTML = "";
+
+        messageBox.innerHTML = `
+            <div class="alert alert-success">
+                All students have been deleted successfully.
+            </div>
+        `;
+    }
+};
