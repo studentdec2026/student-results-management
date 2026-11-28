@@ -1,1 +1,66 @@
 
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f6f9;
+    color: #212529;
+}
+
+h1 {
+    font-weight: bold;
+    color: #1d3557;
+}
+
+.card {
+    border: none;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.card-header {
+    font-weight: bold;
+    padding: 15px;
+}
+
+.card-body {
+    padding: 20px;
+}
+
+.form-control {
+    border-radius: 8px;
+    padding: 10px;
+}
+
+.form-control:focus {
+    border-color: #0d6efd;
+    box-shadow: 0 0 5px rgba(13, 110, 253, 0.25);
+}
+
+.btn {
+    border-radius: 8px;
+    font-weight: bold;
+    padding: 10px;
+}
+
+.table {
+    vertical-align: middle;
+}
+
+.table th {
+    background-color: #e9ecef;
+}
+
+#message:empty,
+#mercyReport:empty {
+    display: none;
+}
+
+@media (max-width: 576px) {
+    h1 {
+        font-size: 24px;
+    }
+
+    .card-body {
+        padding: 15px;
+    }
+}
+
