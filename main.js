@@ -24,7 +24,6 @@ class Student {
         ) {
             throw new Error("Seat number must be a positive integer.");
         }
-
         this.#seatNumber = Number(value);
     }
 
@@ -36,7 +35,6 @@ class Student {
         if (!value || !value.trim()) {
             throw new Error("Student name cannot be empty.");
         }
-
         this.#name = value.trim();
     }
 
@@ -163,9 +161,7 @@ addStudentButton.onclick = function () {
         const grades = [
             document.getElementById("grade1").value,
             document.getElementById("grade2").value,
-            document.getElementById("grade3").value,
-            document.getElementById("grade4").value,
-            document.getElementById("grade5").value
+            document.getElementById("grade3").value
         ];
 
         const seatNumber = seatNumberInput.value;
@@ -209,7 +205,7 @@ addStudentButton.onclick = function () {
         studentNameInput.value = "";
         attendanceInput.value = "";
 
-        for (let i = 1; i <= 5; i++) {
+        for (let i = 1; i <= 3; i++) {
             document.getElementById(`grade${i}`).value = "";
         }
 
@@ -257,9 +253,7 @@ function displayStudents() {
 studentsTable.addEventListener("click", function (event) {
     const deleteButton = event.target.closest(".deleteStudent");
 
-    if (!deleteButton) {
-        return;
-    }
+    if (!deleteButton) return;
 
     const studentIndex = Number(deleteButton.dataset.index);
 
@@ -267,9 +261,7 @@ studentsTable.addEventListener("click", function (event) {
         !Number.isInteger(studentIndex) ||
         studentIndex < 0 ||
         studentIndex >= studentsList.length
-    ) {
-        return;
-    }
+    ) return;
 
     const student = studentsList[studentIndex];
 
