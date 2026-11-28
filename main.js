@@ -24,7 +24,6 @@ class Student {
         ) {
             throw new Error("Seat number must be a positive integer.");
         }
-
         this.#seatNumber = Number(value);
     }
 
@@ -36,7 +35,6 @@ class Student {
         if (!value || !value.trim()) {
             throw new Error("Student name cannot be empty.");
         }
-
         this.#name = value.trim();
     }
 
@@ -103,7 +101,41 @@ class Student {
 }
 
 // Students Array
-const studentsList = [];
+let studentsList = [];
+
+// Save students in localStorage
+function saveStudents() {
+    const data = studentsList.map(student => ({
+        seatNumber: student.seatNumber,
+        name: student.name,
+        grades: student.grades,
+        attendance: student.attendance
+    }));
+
+    localStorage.setItem("studentsList", JSON.stringify(data));
+}
+
+// Load students from localStorage
+function loadStudents() {
+    try {
+        const savedData = JSON.parse(
+            localStorage.getItem("studentsList") || "[]"
+        );
+
+        studentsList = savedData.map(student =>
+            new Student(
+                student.seatNumber,
+                student.name,
+                student.grades,
+                student.attendance
+            )
+        );
+    } catch (error) {
+        studentsList = [];
+    }
+
+    displayStudents();
+}
 
 // HTML Elements
 const seatNumberInput = document.getElementById("seatNumber");
@@ -154,6 +186,7 @@ addStudentButton.onclick = function () {
 
         studentsList.push(student);
 
+        saveStudents();
         displayStudents();
 
         messageBox.innerHTML = `
@@ -195,7 +228,6 @@ function displayStudents() {
 
 // Activate Committee of Mercy
 activateMercyButton.onclick = function () {
-
     const mercyStudents = studentsList.filter(student =>
         student.getAverage() >= 40 &&
         student.getAverage() <= 49
@@ -212,7 +244,6 @@ activateMercyButton.onclick = function () {
 
         return {
             name: student.name,
-            grades: newGrades,
             newAverage: newAverage
         };
     });
@@ -235,18 +266,14 @@ activateMercyButton.onclick = function () {
     mercyReport.innerHTML = `
         <div class="alert alert-info">
             <h5>Committee of Mercy Report</h5>
-
             <p>
                 <strong>Number of eligible students:</strong>
                 ${adjustedStudents.length}
             </p>
-
             <p><strong>Students names and new averages:</strong></p>
-
             <ul>
                 ${names || "<li>No eligible students.</li>"}
             </ul>
-
             <p>
                 <strong>General average after mercy:</strong>
                 ${generalAverage.toFixed(2)}
@@ -254,3 +281,6 @@ activateMercyButton.onclick = function () {
         </div>
     `;
 };
+
+// Load saved students when page opens
+loadStudents();
