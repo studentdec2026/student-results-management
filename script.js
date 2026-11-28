@@ -59,3 +59,12 @@ class Student {
             return "F";
         }
     }
+
+    getFinalResult() {
+        if (this.getAverage() >= 50 && this.#attendance >= 75) {
+            return "Pass";
+        } else {
+            return "Fail";
+        }
+    }
+}
