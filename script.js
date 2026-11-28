@@ -96,3 +96,16 @@ const students = [
 ];
 
 console.log("Students:", students);
+
+const studentReports = students.map(student => {
+    return {
+        seatNumber: student.seatNumber,
+        name: student.name,
+        average: student.getAverage(),
+        grade: student.getGrade(),
+        result: student.getFinalResult(),
+        attendance: student.attendance
+    };
+});
+
+console.log("Student Reports:", studentReports);
