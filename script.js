@@ -1,1 +1,45 @@
 
+class Student {
+    #name;
+    #grades;
+    #attendance;
+
+    constructor(name, grades, attendance) {
+        if (!name || name.trim() === "") {
+            throw new Error("Student name is required");
+        }
+
+        if (!Array.isArray(grades) || grades.length !== 3) {
+            throw new Error("Student must have exactly 3 grades");
+        }
+
+        if (grades.some(grade => !Number.isFinite(grade) || grade < 0 || grade > 100)) {
+            throw new Error("Grades must be between 0 and 100");
+        }
+
+        if (!Number.isFinite(attendance) || attendance < 0 || attendance > 100) {
+            throw new Error("Attendance must be between 0 and 100");
+        }
+
+        this.#name = name.trim();
+        this.#grades = [...grades];
+        this.#attendance = attendance;
+    }
+
+    get name() {
+        return this.#name;
+    }
+
+    get grades() {
+        return [...this.#grades];
+    }
+
+    get attendance() {
+        return this.#attendance;
+    }
+
+    getAverage() {
+        return this.#grades.reduce((sum, grade) => sum + grade, 0) / this.#grades.length;
+    }
+}
+
