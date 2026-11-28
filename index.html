@@ -1,9 +1,11 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Student Results Management System</title>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -11,13 +13,21 @@
 
 <body class="bg-light">
 
-    <div class="container mt-5">
+    <div class="container py-5">
+
         <h1 class="text-center mb-4">
             Student Results Management System
         </h1>
 
-        <div class="card shadow p-4">
+        <!-- Add Student Form -->
+        <div class="card shadow p-4 mb-4">
+
             <h3 class="mb-3">Add New Student</h3>
+
+            <div class="mb-3">
+                <label class="form-label">Seat Number</label>
+                <input type="number" id="seatNumber" class="form-control" placeholder="Enter seat number">
+            </div>
 
             <div class="mb-3">
                 <label class="form-label">Student Name</label>
@@ -26,35 +36,116 @@
 
             <div class="mb-3">
                 <label class="form-label">Grade 1</label>
-                <input type="number" id="grade1" class="form-control">
+                <input type="number" id="grade1" class="form-control" placeholder="0 - 100">
             </div>
 
             <div class="mb-3">
                 <label class="form-label">Grade 2</label>
-                <input type="number" id="grade2" class="form-control">
+                <input type="number" id="grade2" class="form-control" placeholder="0 - 100">
             </div>
 
             <div class="mb-3">
                 <label class="form-label">Grade 3</label>
-                <input type="number" id="grade3" class="form-control">
+                <input type="number" id="grade3" class="form-control" placeholder="0 - 100">
             </div>
 
             <div class="mb-3">
                 <label class="form-label">Attendance Percentage</label>
-                <input type="number" id="attendance" class="form-control">
+                <input type="number" id="attendance" class="form-control" placeholder="0 - 100">
             </div>
+
+            <div id="message" class="mb-3"></div>
 
             <button class="btn btn-primary w-100" id="addStudent">
                 Add Student
             </button>
+
         </div>
 
-        <div class="mt-4">
-            <h3>Students Results</h3>
-            <div id="studentsList"></div>
+        <!-- Statistics -->
+        <div class="row g-3 mb-4">
+
+            <div class="col-md-4">
+                <div class="card shadow p-3 text-center">
+                    <h5>Total Students</h5>
+                    <h2 id="totalStudents">0</h2>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card shadow p-3 text-center">
+                    <h5>Successful Students</h5>
+                    <h2 id="passedStudents">0</h2>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card shadow p-3 text-center">
+                    <h5>Failed Students</h5>
+                    <h2 id="failedStudents">0</h2>
+                </div>
+            </div>
+
         </div>
+
+        <!-- Students Results -->
+        <div class="card shadow p-4 mb-4">
+
+            <h3 class="mb-3">Students Results</h3>
+
+            <div class="table-responsive">
+
+                <table class="table table-bordered table-striped text-center">
+
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Seat Number</th>
+                            <th>Name</th>
+                            <th>Average</th>
+                            <th>Grade</th>
+                            <th>Attendance</th>
+                            <th>Result</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="studentsList">
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+        <!-- Mercy Committee -->
+        <div class="card shadow p-4">
+
+            <h3 class="mb-3">Committee of Mercy</h3>
+
+            <div class="table-responsive">
+
+                <table class="table table-bordered table-striped text-center">
+
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Student Name</th>
+                            <th>Average Before</th>
+                            <th>Average After</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="mercyList">
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
     </div>
-<script src="script.js"></script>
+
+    <script src="script.js"></script>
+
 </body>
 </html>
-
