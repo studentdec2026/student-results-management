@@ -17,11 +17,7 @@ class Student {
     }
 
     set seatNumber(value) {
-        if (
-            value === "" ||
-            !Number.isInteger(Number(value)) ||
-            Number(value) <= 0
-        ) {
+        if (value === "" || !Number.isInteger(Number(value)) || Number(value) <= 0) {
             throw new Error("Seat number must be a positive integer.");
         }
         this.#seatNumber = Number(value);
@@ -77,9 +73,7 @@ class Student {
     }
 
     getAverage() {
-        return this.#grades.reduce(
-            (total, grade) => total + grade, 0
-        ) / this.#grades.length;
+        return this.#grades.reduce((total, grade) => total + grade, 0) / 5;
     }
 
     getGrade() {
@@ -103,7 +97,7 @@ class Student {
 // Students Array
 let studentsList = [];
 
-// Save students in localStorage
+// Save Students
 function saveStudents() {
     const data = studentsList.map(student => ({
         seatNumber: student.seatNumber,
@@ -115,7 +109,7 @@ function saveStudents() {
     localStorage.setItem("studentsList", JSON.stringify(data));
 }
 
-// Load students from localStorage
+// Load Students
 function loadStudents() {
     try {
         const savedData = JSON.parse(
@@ -146,6 +140,7 @@ const messageBox = document.getElementById("message");
 const studentsTable = document.getElementById("studentsList");
 const activateMercyButton = document.getElementById("activateMercy");
 const mercyReport = document.getElementById("mercyReport");
+const clearStudentsButton = document.getElementById("clearStudents");
 
 // Add Student
 addStudentButton.onclick = function () {
@@ -226,6 +221,38 @@ function displayStudents() {
     `).join("");
 }
 
+// Clear All Students
+clearStudentsButton.onclick = function () {
+    if (studentsList.length === 0) {
+        messageBox.innerHTML = `
+            <div class="alert alert-warning">
+                There are no students to delete.
+            </div>
+        `;
+        return;
+    }
+
+    const confirmation = confirm(
+        "Are you sure you want to delete all students?"
+    );
+
+    if (confirmation) {
+        studentsList = [];
+
+        localStorage.removeItem("studentsList");
+
+        displayStudents();
+
+        mercyReport.innerHTML = "";
+
+        messageBox.innerHTML = `
+            <div class="alert alert-success">
+                All students have been deleted successfully.
+            </div>
+        `;
+    }
+};
+
 // Activate Committee of Mercy
 activateMercyButton.onclick = function () {
     const mercyStudents = studentsList.filter(student =>
@@ -282,5 +309,5 @@ activateMercyButton.onclick = function () {
     `;
 };
 
-// Load saved students when page opens
+// Load Students on Page Opening
 loadStudents();
