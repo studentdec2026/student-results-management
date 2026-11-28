@@ -109,3 +109,9 @@ const studentReports = students.map(student => {
 });
 
 console.log("Student Reports:", studentReports);
+
+const successfulStudents = students.filter(student => {
+    return student.getFinalResult() === "Pass";
+});
+
+console.log("Successful Students:", successfulStudents);
