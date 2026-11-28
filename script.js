@@ -1,10 +1,16 @@
 
 class Student {
+    #seatNumber;
     #name;
     #grades;
     #attendance;
 
-    constructor(name, grades, attendance) {
+    constructor(seatNumber, name, grades, attendance) {
+
+        if (!Number.isInteger(seatNumber) || seatNumber <= 0) {
+            throw new Error("Invalid seat number");
+        }
+
         if (!name || name.trim() === "") {
             throw new Error("Student name is required");
         }
@@ -21,9 +27,14 @@ class Student {
             throw new Error("Attendance must be between 0 and 100");
         }
 
+        this.#seatNumber = seatNumber;
         this.#name = name.trim();
         this.#grades = [...grades];
         this.#attendance = attendance;
+    }
+
+    get seatNumber() {
+        return this.#seatNumber;
     }
 
     get name() {
