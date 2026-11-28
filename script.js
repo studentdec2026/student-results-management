@@ -39,8 +39,8 @@ class Student {
     }
 
     getAverage() {
-        return this.#grades.reduce((sum, grade) => sum + grade, 0) / this.#grades.length;
-    }
+        return this.#grades.reduce((sum, grade) => sum + grade, 0) / this.#
+            }
     getGrade() {
         const average = this.getAverage();
 
