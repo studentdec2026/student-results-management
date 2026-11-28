@@ -73,7 +73,9 @@ class Student {
     }
 
     getAverage() {
-        return this.#grades.reduce((total, grade) => total + grade, 0) / 5;
+        return this.#grades.reduce(
+            (total, grade) => total + grade, 0
+        ) / 5;
     }
 
     getGrade() {
@@ -140,7 +142,6 @@ const messageBox = document.getElementById("message");
 const studentsTable = document.getElementById("studentsList");
 const activateMercyButton = document.getElementById("activateMercy");
 const mercyReport = document.getElementById("mercyReport");
-const clearStudentsButton = document.getElementById("clearStudents");
 
 // Add Student
 addStudentButton.onclick = function () {
@@ -209,7 +210,7 @@ addStudentButton.onclick = function () {
 
 // Display Students
 function displayStudents() {
-    studentsTable.innerHTML = studentsList.map(student => `
+    studentsTable.innerHTML = studentsList.map((student, index) => `
         <tr>
             <td>${student.seatNumber}</td>
             <td>${student.name}</td>
@@ -217,37 +218,43 @@ function displayStudents() {
             <td>${student.getGrade()}</td>
             <td>${student.attendance}%</td>
             <td>${student.getFinalResult()}</td>
+            <td>
+                <button
+                    class="btn btn-danger btn-sm deleteStudent"
+                    data-index="${index}">
+                    Delete
+                </button>
+            </td>
         </tr>
     `).join("");
 }
 
-// Clear All Students
-clearStudentsButton.onclick = function () {
-    if (studentsList.length === 0) {
-        messageBox.innerHTML = `
-            <div class="alert alert-warning">
-                There are no students to delete.
-            </div>
-        `;
-        return;
-    }
+// Delete One Student
+studentsTable.onclick = function (event) {
+    const deleteButton = event.target.closest(".deleteStudent");
+
+    if (!deleteButton) return;
+
+    const studentIndex = Number(deleteButton.dataset.index);
+    const student = studentsList[studentIndex];
+
+    if (!student) return;
 
     const confirmation = confirm(
-        "Are you sure you want to delete all students?"
+        `Are you sure you want to delete ${student.name}?`
     );
 
     if (confirmation) {
-        studentsList = [];
+        studentsList.splice(studentIndex, 1);
 
-        localStorage.removeItem("studentsList");
-
+        saveStudents();
         displayStudents();
 
         mercyReport.innerHTML = "";
 
         messageBox.innerHTML = `
             <div class="alert alert-success">
-                All students have been deleted successfully.
+                Student deleted successfully.
             </div>
         `;
     }
@@ -293,14 +300,18 @@ activateMercyButton.onclick = function () {
     mercyReport.innerHTML = `
         <div class="alert alert-info">
             <h5>Committee of Mercy Report</h5>
+
             <p>
                 <strong>Number of eligible students:</strong>
                 ${adjustedStudents.length}
             </p>
+
             <p><strong>Students names and new averages:</strong></p>
+
             <ul>
                 ${names || "<li>No eligible students.</li>"}
             </ul>
+
             <p>
                 <strong>General average after mercy:</strong>
                 ${generalAverage.toFixed(2)}
@@ -311,34 +322,3 @@ activateMercyButton.onclick = function () {
 
 // Load Students on Page Opening
 loadStudents();
-// Clear All Students
-clearStudentsButton.onclick = function () {
-    if (studentsList.length === 0) {
-        messageBox.innerHTML = `
-            <div class="alert alert-warning">
-                There are no students to delete.
-            </div>
-        `;
-        return;
-    }
-
-    const confirmation = confirm(
-        "Are you sure you want to delete all students?"
-    );
-
-    if (confirmation) {
-        studentsList = [];
-
-        localStorage.removeItem("studentsList");
-
-        displayStudents();
-
-        mercyReport.innerHTML = "";
-
-        messageBox.innerHTML = `
-            <div class="alert alert-success">
-                All students have been deleted successfully.
-            </div>
-        `;
-    }
-};
