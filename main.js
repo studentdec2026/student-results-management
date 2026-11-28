@@ -45,8 +45,8 @@ class Student {
     }
 
     set grades(value) {
-        if (!Array.isArray(value) || value.length !== 5) {
-            throw new Error("Exactly 5 grades are required.");
+        if (!Array.isArray(value) || value.length !== 3) {
+            throw new Error("Exactly 3 grades are required.");
         }
 
         if (value.some(grade =>
