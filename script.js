@@ -39,8 +39,9 @@ class Student {
     }
 
     getAverage() {
-        return this.#grades.reduce((sum, grade) => sum + grade, 0) / this.#
-            }
+        return this.#grades.reduce((sum, grade) => sum + grade, 0) / this.#grades.length;
+    }
+
     getGrade() {
         const average = this.getAverage();
 
@@ -58,14 +59,3 @@ class Student {
             return "F";
         }
     }
-
-    getFinalResult() {
-        if (this.getAverage() >= 50 && this.#attendance >= 75) {
-            return "Pass";
-        } else {
-            return "Fail";
-        }
-    }
-
-}
-
