@@ -87,3 +87,12 @@ class Student {
         }
     }
 }
+
+const students = [
+    new Student(101, "Ahmed", [80, 75, 90, 85, 70], 90),
+    new Student(102, "Mohamed", [65, 70, 60, 75, 80], 80),
+    new Student(103, "Ali", [40, 45, 42, 48, 44], 70),
+    new Student(104, "Omar", [95, 90, 85, 92, 98], 95)
+];
+
+console.log("Students:", students);
