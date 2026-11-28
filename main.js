@@ -12,15 +12,19 @@ class Student {
         this.attendance = attendance;
     }
 
-    // Getters and Setters
     get seatNumber() {
         return this.#seatNumber;
     }
 
     set seatNumber(value) {
-        if (!value || value <= 0 || !Number.isInteger(Number(value))) {
+        if (
+            value === "" ||
+            !Number.isInteger(Number(value)) ||
+            Number(value) <= 0
+        ) {
             throw new Error("Seat number must be a positive integer.");
         }
+
         this.#seatNumber = Number(value);
     }
 
@@ -32,6 +36,7 @@ class Student {
         if (!value || !value.trim()) {
             throw new Error("Student name cannot be empty.");
         }
+
         this.#name = value.trim();
     }
 
@@ -41,12 +46,14 @@ class Student {
 
     set grades(value) {
         if (!Array.isArray(value) || value.length !== 5) {
-            throw new Error("Student must have exactly 5 grades.");
+            throw new Error("Exactly 5 grades are required.");
         }
 
         if (value.some(grade =>
-            grade === "" || !Number.isFinite(Number(grade)) ||
-            Number(grade) < 0 || Number(grade) > 100
+            grade === "" ||
+            !Number.isFinite(Number(grade)) ||
+            Number(grade) < 0 ||
+            Number(grade) > 100
         )) {
             throw new Error("Each grade must be between 0 and 100.");
         }
@@ -59,8 +66,12 @@ class Student {
     }
 
     set attendance(value) {
-        if (value === "" || !Number.isFinite(Number(value)) ||
-            Number(value) < 0 || Number(value) > 100) {
+        if (
+            value === "" ||
+            !Number.isFinite(Number(value)) ||
+            Number(value) < 0 ||
+            Number(value) > 100
+        ) {
             throw new Error("Attendance must be between 0 and 100.");
         }
 
@@ -68,7 +79,9 @@ class Student {
     }
 
     getAverage() {
-        return this.#grades.reduce((sum, grade) => sum + grade, 0) / 5;
+        return this.#grades.reduce(
+            (total, grade) => total + grade, 0
+        ) / this.#grades.length;
     }
 
     getGrade() {
@@ -143,8 +156,11 @@ addStudentButton.onclick = function () {
 
         displayStudents();
 
-        messageBox.innerHTML =
-            `<div class="alert alert-success">Student ${student.name} added successfully.</div>`;
+        messageBox.innerHTML = `
+            <div class="alert alert-success">
+                Student ${student.name} added successfully.
+            </div>
+        `;
 
         seatNumberInput.value = "";
         studentNameInput.value = "";
@@ -155,8 +171,11 @@ addStudentButton.onclick = function () {
         }
 
     } catch (error) {
-        messageBox.innerHTML =
-            `<div class="alert alert-danger">${error.message}</div>`;
+        messageBox.innerHTML = `
+            <div class="alert alert-danger">
+                ${error.message}
+            </div>
+        `;
     }
 };
 
@@ -176,37 +195,62 @@ function displayStudents() {
 
 // Activate Committee of Mercy
 activateMercyButton.onclick = function () {
+
     const mercyStudents = studentsList.filter(student =>
         student.getAverage() >= 40 &&
-        student.getAverage() < 50
+        student.getAverage() <= 49
     );
 
-    const adjustedStudents = mercyStudents.map(student => ({
-        name: student.name,
-        newAverage: Math.min(student.getAverage() + 5, 100)
-    }));
+    const adjustedStudents = mercyStudents.map(student => {
+        const newGrades = student.grades.map(grade =>
+            Math.min(grade + 5, 100)
+        );
+
+        const newAverage = newGrades.reduce(
+            (total, grade) => total + grade, 0
+        ) / newGrades.length;
+
+        return {
+            name: student.name,
+            grades: newGrades,
+            newAverage: newAverage
+        };
+    });
 
     const totalAverage = adjustedStudents.reduce(
-        (sum, student) => sum + student.newAverage,
-        0
+        (total, student) => total + student.newAverage, 0
     );
 
     const generalAverage = adjustedStudents.length > 0
         ? totalAverage / adjustedStudents.length
         : 0;
 
-    const names = adjustedStudents.map(student =>
-        `<li>${student.name}</li>`
-    ).join("");
+    const names = adjustedStudents.map(student => `
+        <li>
+            ${student.name} - New Average:
+            ${student.newAverage.toFixed(2)}
+        </li>
+    `).join("");
 
     mercyReport.innerHTML = `
         <div class="alert alert-info">
             <h5>Committee of Mercy Report</h5>
-            <p><strong>Number of students:</strong> ${adjustedStudents.length}</p>
-            <p><strong>Students names:</strong></p>
-            <ul>${names || "<li>No eligible students.</li>"}</ul>
-            <p><strong>General average after mercy:</strong> ${generalAverage.toFixed(2)}</p>
+
+            <p>
+                <strong>Number of eligible students:</strong>
+                ${adjustedStudents.length}
+            </p>
+
+            <p><strong>Students names and new averages:</strong></p>
+
+            <ul>
+                ${names || "<li>No eligible students.</li>"}
+            </ul>
+
+            <p>
+                <strong>General average after mercy:</strong>
+                ${generalAverage.toFixed(2)}
+            </p>
         </div>
     `;
 };
-
