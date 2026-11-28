@@ -15,15 +15,18 @@ class Student {
             throw new Error("Student name is required");
         }
 
-        if (!Array.isArray(grades) || grades.length !== 3) {
-            throw new Error("Student must have exactly 3 grades");
+        if (!Array.isArray(grades) || grades.length !== 5) {
+            throw new Error("Student must have exactly 5 grades");
         }
 
-        if (grades.some(grade => !Number.isFinite(grade) || grade < 0 || grade > 100)) {
+        if (grades.some(grade =>
+            !Number.isFinite(grade) || grade < 0 || grade > 100
+        )) {
             throw new Error("Grades must be between 0 and 100");
         }
 
-        if (!Number.isFinite(attendance) || attendance < 0 || attendance > 100) {
+        if (!Number.isFinite(attendance) ||
+            attendance < 0 || attendance > 100) {
             throw new Error("Attendance must be between 0 and 100");
         }
 
@@ -50,7 +53,9 @@ class Student {
     }
 
     getAverage() {
-        return this.#grades.reduce((sum, grade) => sum + grade, 0) / this.#grades.length;
+        return this.#grades.reduce(
+            (sum, grade) => sum + grade, 0
+        ) / this.#grades.length;
     }
 
     getGrade() {
@@ -72,7 +77,10 @@ class Student {
     }
 
     getFinalResult() {
-        if (this.getAverage() >= 50 && this.#attendance >= 75) {
+        if (
+            this.getAverage() >= 50 &&
+            this.#attendance >= 75
+        ) {
             return "Pass";
         } else {
             return "Fail";
