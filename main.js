@@ -17,9 +17,14 @@ class Student {
     }
 
     set seatNumber(value) {
-        if (value === "" || !Number.isInteger(Number(value)) || Number(value) <= 0) {
+        if (
+            value === "" ||
+            !Number.isInteger(Number(value)) ||
+            Number(value) <= 0
+        ) {
             throw new Error("Seat number must be a positive integer.");
         }
+
         this.#seatNumber = Number(value);
     }
 
@@ -31,6 +36,7 @@ class Student {
         if (!value || !value.trim()) {
             throw new Error("Student name cannot be empty.");
         }
+
         this.#name = value.trim();
     }
 
@@ -75,7 +81,7 @@ class Student {
     getAverage() {
         return this.#grades.reduce(
             (total, grade) => total + grade, 0
-        ) / 5;
+        ) / this.#grades.length;
     }
 
     getGrade() {
@@ -118,6 +124,10 @@ function loadStudents() {
             localStorage.getItem("studentsList") || "[]"
         );
 
+        if (!Array.isArray(savedData)) {
+            throw new Error("Invalid saved data.");
+        }
+
         studentsList = savedData.map(student =>
             new Student(
                 student.seatNumber,
@@ -126,8 +136,10 @@ function loadStudents() {
                 student.attendance
             )
         );
+
     } catch (error) {
         studentsList = [];
+        localStorage.removeItem("studentsList");
     }
 
     displayStudents();
@@ -137,9 +149,11 @@ function loadStudents() {
 const seatNumberInput = document.getElementById("seatNumber");
 const studentNameInput = document.getElementById("studentName");
 const attendanceInput = document.getElementById("attendance");
+
 const addStudentButton = document.getElementById("addStudent");
 const messageBox = document.getElementById("message");
 const studentsTable = document.getElementById("studentsList");
+
 const activateMercyButton = document.getElementById("activateMercy");
 const mercyReport = document.getElementById("mercyReport");
 
@@ -187,7 +201,7 @@ addStudentButton.onclick = function () {
 
         messageBox.innerHTML = `
             <div class="alert alert-success">
-                Student ${student.name} added successfully.
+                Student added successfully.
             </div>
         `;
 
@@ -210,6 +224,15 @@ addStudentButton.onclick = function () {
 
 // Display Students
 function displayStudents() {
+    if (studentsList.length === 0) {
+        studentsTable.innerHTML = `
+            <tr>
+                <td colspan="7">No students added yet.</td>
+            </tr>
+        `;
+        return;
+    }
+
     studentsTable.innerHTML = studentsList.map((student, index) => `
         <tr>
             <td>${student.seatNumber}</td>
@@ -220,6 +243,7 @@ function displayStudents() {
             <td>${student.getFinalResult()}</td>
             <td>
                 <button
+                    type="button"
                     class="btn btn-danger btn-sm deleteStudent"
                     data-index="${index}">
                     Delete
@@ -229,16 +253,25 @@ function displayStudents() {
     `).join("");
 }
 
-// Delete One Student
-studentsTable.onclick = function (event) {
+// Delete Student
+studentsTable.addEventListener("click", function (event) {
     const deleteButton = event.target.closest(".deleteStudent");
 
-    if (!deleteButton) return;
+    if (!deleteButton) {
+        return;
+    }
 
     const studentIndex = Number(deleteButton.dataset.index);
-    const student = studentsList[studentIndex];
 
-    if (!student) return;
+    if (
+        !Number.isInteger(studentIndex) ||
+        studentIndex < 0 ||
+        studentIndex >= studentsList.length
+    ) {
+        return;
+    }
+
+    const student = studentsList[studentIndex];
 
     const confirmation = confirm(
         `Are you sure you want to delete ${student.name}?`
@@ -258,7 +291,7 @@ studentsTable.onclick = function (event) {
             </div>
         `;
     }
-};
+});
 
 // Activate Committee of Mercy
 activateMercyButton.onclick = function () {
@@ -320,5 +353,5 @@ activateMercyButton.onclick = function () {
     `;
 };
 
-// Load Students on Page Opening
+// Load saved students when page opens
 loadStudents();
